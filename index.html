@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VIP Digital Hub - Review</title>
+<style>
+body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: url('background.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+  padding: 40px 20px;
+}
+.header { text-align: center; margin-bottom: 20px; }
+.header img { width: 80px; display: block; margin: 0 auto 10px; }
+.header h1 { font-size: 26px; margin: 0; }
+.overlay {
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+h2 { font-size: 22px; margin-bottom: 15px; }
+p { font-size: 18px; line-height: 1.5; }
+button {
+  margin-top: 20px;
+  padding: 12px 24px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #0b5fff;
+  color: white;
+  transition: background-color 0.2s;
+}
+button:hover { background-color: #0846b7; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <img src="logo.png" alt="VIP Digital Hub Logo">
+  <h1>⭐ VIP Digital Hub</h1>
+</div>
+
+<div id="page1" class="overlay">
+  <h2>About Our Company</h2>
+  <p>
+    At <strong>VIP Digital Hub</strong>, we specialize in creating responsive,
+    user-friendly websites tailored to meet your business goals. Our team ensures
+    innovative designs, fast delivery, and reliable support to help you grow your
+    online presence.
+  </p>
+</div>
+<button id="nextBtn1">➡️ Next</button>
+
+<div id="page2" class="overlay hidden">
+  <h2>Customer Review</h2>
+  <p id="reviewText">Loading review...</p>
+</div>
+<button id="nextBtn2" class="hidden">➡️ Next</button>
+
+<script>
+const page1 = document.getElementById('page1');
+const page2 = document.getElementById('page2');
+const reviewText = document.getElementById('reviewText');
+const nextBtn1 = document.getElementById('nextBtn1');
+const nextBtn2 = document.getElementById('nextBtn2');
+let review = "";
+
+// --- Define reviews directly in JS ---
+const reviews = [
+"I am extremely satisfied with VIP Digital Bhopal's web design. Their team is professional and delivers on time.",
+"I am extremely satisfied with VIP Digital Bhopal's PPC campaigns. Their team is professional and delivers on time.",
+"VIP Digital Bhopal ka email marketing service ekdum best hai, staff bahut hi helpful aur professional hai.",
+"I am extremely satisfied with VIP Digital Bhopal's e-commerce solutions. Their team is professional and delivers on time.",
+"VIP Digital Bhopal ka mobile app development bahut amazing hai! Quality work aur timely delivery dono top notch.",
+"VIP Digital Bhopal ka social media marketing service ekdum best hai, staff bahut hi helpful aur professional hai.",
+"VIP Digital Bhopal ka online promotion bahut amazing hai! Quality work aur timely delivery dono top notch.",
+"VIP Digital Bhopal ka video marketing bahut amazing hai! Quality work aur timely delivery dono top notch.",
+"VIP Digital Bhopal ka graphic design bahut amazing hai! Quality work aur timely delivery dono top notch.",
+"I am extremely satisfied with VIP Digital Bhopal's content creation. Their team is professional and delivers on time.",
+"VIP Digital Bhopal ka SEO services bahut amazing hai! Quality work aur timely delivery dono top notch.",
+"I am extremely satisfied with VIP Digital Bhopal's branding. Their team is professional and delivers on time.",
+"I am extremely satisfied with VIP Digital Bhopal's mobile app development. Their team is professional and delivers on time.",
+"VIP Digital Bhopal ka e-commerce solutions service ekdum best hai, staff bahut hi helpful aur professional hai.",
+"VIP Digital Bhopal ka mobile app development service ekdum best hai, staff bahut hi helpful aur professional hai.",
+"I am extremely satisfied with VIP Digital Bhopal's email marketing. Their team is professional and delivers on time.",
+"I am extremely satisfied with VIP Digital Bhopal's SEO services. Their team is professional and delivers on time.",
+"VIP Digital Bhopal ka web design bahut amazing hai! Quality work aur timely delivery dono top notch.",
+"VIP Digital Bhopal ka mobile app development bahut amazing hai! Quality work aur timely delivery dono top notch.",
+"VIP Digital Bhopal ka e-commerce solutions bahut amazing hai! Quality work aur timely delivery dono top notch.",
+"VIP Digital Bhopal ka PPC campaigns service ekdum best hai, staff bahut hi helpful aur professional hai.",
+"VIP Digital Bhopal ka branding bahut amazing hai! Quality work aur timely delivery dono top notch.",
+"VIP Digital Bhopal ka social media marketing bahut amazing hai! Quality work aur timely delivery dono top notch.",
+"VIP Digital Bhopal ka lead generation service ekdum best hai, staff bahut hi helpful aur professional hai.",
+"VIP Digital Bhopal ka digital marketing bahut amazing hai! Quality work aur timely delivery dono top notch.",
+"I am extremely satisfied with VIP Digital Bhopal's lead generation. Their team is professional and delivers on time.",
+"VIP Digital Bhopal ka online visibility service ekdum best hai, staff bahut hi helpful aur professional hai.",
+"VIP Digital Bhopal ka content creation bahut amazing hai! Quality work aur timely delivery dono top notch.",
+"I am extremely satisfied with VIP Digital Bhopal's social media marketing. Their team is professional and delivers on time.",
+"VIP Digital Bhopal ka website development service ekdum best hai, staff bahut hi helpful aur professional hai.",
+"I am extremely satisfied with VIP Digital Bhopal's website development. Their team is professional and delivers on time.",
+"VIP Digital Bhopal ka graphic design service ekdum best hai, staff bahut hi helpful aur professional hai.",
+"VIP Digital Bhopal ka creative designs service ekdum best hai, staff bahut hi helpful aur professional hai.",
+"VIP Digital Bhopal ka online promotion service ekdum best hai, staff bahut hi helpful aur professional hai.",
+"I am extremely satisfied with VIP Digital Bhopal's video marketing. Their team is professional and delivers on time.",
+"I am extremely satisfied with VIP Digital Bhopal's creative designs. Their team is professional and delivers on time.",
+"I am extremely satisfied with VIP Digital Bhopal's business growth. Their team is professional and delivers on time."
+// Aap jitne aur reviews chahen, wahi format me comma se separate karke add kar sakte hain
+];
+
+
+nextBtn1.addEventListener('click', () => {
+  nextBtn1.style.display = "none";
+  page1.classList.add('hidden');
+  page2.classList.remove('hidden');
+  nextBtn2.classList.remove('hidden');
+  loadReview();
+});
+
+nextBtn2.addEventListener('click', copyAndRedirect);
+
+function loadReview() {
+  if(reviews.length === 0){
+    reviewText.textContent = "No reviews available!";
+    return;
+  }
+  const randomIndex = Math.floor(Math.random() * reviews.length);
+  review = reviews[randomIndex];
+  reviewText.textContent = review;
+}
+
+function copyAndRedirect() {
+  if(!review){
+    alert("Review not loaded yet!");
+    return;
+  }
+  navigator.clipboard.writeText(review).then(() => {
+    window.open("https://g.page/r/CVLwfId3SaCDEAE/review", "_blank");
+  }).catch(err => {
+    alert("Copy failed. Redirecting anyway...");
+    window.open("https://g.page/r/CVLwfId3SaCDEAE/review", "_blank");
+  });
+}
+</script>
+
+</body>
+</html>
